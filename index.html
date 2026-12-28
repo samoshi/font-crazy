@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dead Circuit II | Aftershock</title>
+<style>
+@font-face {
+  font-family: Aftershock;
+  src: url("Aftershock.woff2") format("woff2"), url("Aftershock.ttf") format("truetype");
+  font-display: block;
+}
+* { box-sizing: border-box }
+:root { --em: min(52vw, 65vh, 1050px); --heat: #ff7145; --ice: #48edd1; color-scheme: dark }
+body {
+  margin: 0; min-height: 100svh; display: grid; place-items: center;
+  background: #080e14; color: #efebda;
+  font: 600 clamp(12px,.97vw,19px)/1.4 Consolas, monospace;
+}
+main { width: calc(1.76 * var(--em)); padding: 18px 0 }
+header, section, footer, .pair, .key { display: flex; align-items: center }
+header, section, footer { justify-content: space-between }
+header { margin-bottom: 20px; align-items: center }
+h1 { margin: 0; transform: skewX(-11deg);
+     font: 1000 clamp(22px,min(4.5vw,7.2vh),105px)/.86 'Arial Black',Arial,sans-serif;
+     letter-spacing: -.075em }
+h1 span { color: var(--ice) }
+h1 b { color: var(--heat); font-weight: inherit }
+header div { text-align: right; letter-spacing: .11em; font-size: .88em; color: #94a7b3 }
+label { display: block; color: var(--heat); margin-bottom: 3px; font-size: 1.6em; letter-spacing: .19em }
+.screen { outline: 1px solid #475960; background: #070812; position: relative }
+.screen::before, .screen::after { position: absolute; content: ''; width: 60px; height: 4px; background: var(--ice) }
+.screen::before { top:-4px; left:0 }
+.screen::after { bottom:-4px; right:0; background: var(--heat) }
+input {
+  display:block; appearance: none; width: 100%; margin:0; border: 0; padding: 0;
+  border-radius: 0; outline: 0; background: transparent; color: #efebda;
+  height: calc(var(--em) * 1.01); font: var(--em)/1 Aftershock, monospace;
+  text-align: center; font-feature-settings: "rlig" 1; caret-color: transparent;
+}
+input:placeholder-shown { font: bold 22px/1 Consolas,monospace }
+section { margin: 23px 0 18px; gap: 12px; flex-wrap: wrap }
+.key { gap: .55em; color: #d3d9de }
+.pair { gap: 4px }
+kbd { font: inherit; color: #fcf8e9; padding: .22em .55em; background: #1b2b35;
+      border: 1px solid #405662; box-shadow: 0 2px #405662; border-radius: 3px }
+.fire kbd { background: var(--heat); border-color: var(--heat); box-shadow: 0 2px #913a24; color: #130e12 }
+.purple, .purple kbd { color: #c6a9ff }
+footer { border-top: 1px solid #2a3840; padding-top: 13px; font-size: .94em; color: #a7b5be;
+         gap: 10px; flex-wrap:wrap }
+strong { color: #ffc557 }
+footer b { color: var(--ice) }
+@media (max-width:800px) {
+  header div { font-size: 8px }
+  section { justify-content: start; gap: 15px }
+}
+</style>
+<main>
+  <header>
+    <h1>DEAD<span>CIRCUIT</span> <b>II</b></h1>
+    <div><label for="game">AFTERSHOCK</label>02 SECTORS / 10 HOSTILES</div>
+  </header>
+  <div class="screen">
+    <input id="game" aria-describedby="controls" type="text" autofocus autocomplete="off"
+           autocapitalize="off" spellcheck="false" maxlength="512" placeholder="Press R to boot" value="r">
+  </div>
+  <section id="controls">
+    <div class="key"><span class="pair"><kbd>W</kbd><kbd>S</kbd></span>Move</div>
+    <div class="key"><span class="pair"><kbd>A</kbd><kbd>D</kbd></span>Turn</div>
+    <div class="key"><span class="pair"><kbd>Q</kbd><kbd>E</kbd></span>Strafe</div>
+    <div class="key fire"><kbd>F</kbd>Fire</div>
+    <div class="key purple"><kbd>K</kbd>Take key</div>
+    <div class="key purple"><kbd>O</kbd>Open</div>
+    <div class="key"><kbd>R</kbd>Restart</div>
+  </section>
+  <footer>
+    <span>Fire from one cell away. Clear both sectors.</span>
+    <span><strong>Gold / Ammo</strong> &nbsp; <b>Mint / HP</b> &nbsp; <span class="purple">Violet / Key &amp; gate</span></span>
+  </footer>
+</main>
+<script>
+  const game = document.getElementById('game')
+  game.setSelectionRange(game.value.length, game.value.length)
+</script>
+</html>
