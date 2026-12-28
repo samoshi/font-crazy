@@ -33,6 +33,8 @@ The text is the save file. Each edit makes the font replay your commands through
 
 Windows measurements from 28 December 2026. Timings cover full native reshaping with HarfBuzz 15.0.0, excluding browser painting. The 162-letter [winning run](proof/vivaldi-win.png) ended with 40 HP and two rounds. The 512-letter sample includes repeated turns after crossing the gate.
 
+On 28 December 2026 the live GitHub Pages URL loaded Aftershock.woff2 in Vivaldi and ran **WWWWFF** to 90 HP, 2 rounds and 200 points, shown in the [live screenshot](proof/pages-live.png). The page had no console errors, no failed requests and no bad responses. Rebuilding from the staged scripts matched both checked-in font files byte for byte.
+
 | Engine | Last matching replay | First observed mismatch |
 | --- | ---: | ---: |
 | Vivaldi 8.3, Chromium 156 | 65,536 | None tested beyond |
