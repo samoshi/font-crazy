@@ -39,6 +39,8 @@ Windows measurements from 28 December 2026. Timings cover full native reshaping 
 
 The [predictions](PREDICTIONS.md) for v2 were committed before the build. Size came in well under the forecast: 4.56 MB TTF against 8.5 to 11.5 MB, so the planned two-cell patroller stayed in. Shaping and table size missed their targets: 18.89 ms at 256 letters against a 6.5 to 9.5 ms forecast, with 1,697 lookups and 244,326 GSUB bytes against forecasts under 700 and under 74,534. A variant that flipped the pose rules to anchor on the previous state gave wrong states in HarfBuzz and was reverted. I shipped at about 21 ms per key instead of chasing the v1 shaping figure.
 
+On 28 December 2026 the live GitHub Pages URL loaded Aftershock.woff2 in Vivaldi at a 1440 by 870 viewport. The replay `rdwwww` tried to walk into a living sentry: the step was refused and HP fell to 90. `ff` from that cell killed the sentry, leaving 80 HP, 2 rounds and 200 points in the [live screenshot](proof/pages-live.png). A following `w` entered the cleared cell. The page had no console errors, no failed requests and no bad responses. Rebuilding from the staged scripts matched both checked-in font files byte for byte.
+
 | Engine | Last matching replay | First observed mismatch |
 | --- | ---: | ---: |
 | Vivaldi 8.3, Chromium 156 | 65,536 | None tested beyond |
