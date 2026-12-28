@@ -1,16 +1,15 @@
-"""Pixel art primitives, environment textures, sentries and pulse cannon."""
+"""Pixel art primitives, vertical-panel wall textures, sentries and cannon."""
 from math import sin, cos, pi
 from collections import defaultdict
 
 W, H, VIEW, CX, CY = 224, 128, 104, 112, 50
 FOCAL = 108
 
-
-TEXT = dict(zip('0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ+-/!',
+TEXT = dict(zip('0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ+-/!:',
     '75557 26227 71747 71717 55711 74717 74757 71111 75757 75717 '
     '25755 65656 34443 65556 74647 74644 34553 55755 72227 11152 55655 44447 57755 '
     '57775 25552 65644 25573 65655 34716 72222 55557 55552 55775 55255 55222 71247 '
-    '02720 00700 11244 22202'.split()))
+    '02720 00700 11244 22202 02000'.split()))
 
 
 class Canvas:
@@ -73,7 +72,7 @@ class Canvas:
                         box[1] -= 8
                         box[3] += 8
                     else:
-                        box = [x*8,(H-y-1)*8,(end-x)*8,8]
+                        box = [x*8,(self.h-y-1)*8,(end-x)*8,8]
                         runs[c].append(box)
                     active[key] = box
                 x=end
@@ -81,44 +80,81 @@ class Canvas:
         return [(c,[tuple(b) for b in boxes]) for c,boxes in runs.items()]
 
 
+def outline(c, ink, depth=1, limits=None):
+    """Add a contrasting rim around opaque pixels so sprites pop on every wall."""
+    for _ in range(depth):
+        solid = [[v>=0 for v in row] for row in c.rows]
+        add = []
+        for y in range(c.h):
+            for x in range(c.w):
+                if solid[y][x]:
+                    continue
+                if limits and not limits(x,y):
+                    continue
+                if ((y and solid[y-1][x]) or (y+1<c.h and solid[y+1][x]) or
+                    (x and solid[y][x-1]) or (x+1<c.w and solid[y][x+1])):
+                    add.append((x,y))
+        for x,y in add:
+            c.rows[y][x] = ink
+
+
 def wall_texture(u,v,style,light):
-    # Recessed ribs, fasteners, inset panels and electrical conduits.
+    # Vertical ribs and panels keep runs tall and make each wall face distinct.
     edge = min(u,63-u)
-    if v<3 or v>60:
+    if v<2 or v>61:
         return 0
-    if v in (3,59,60):
-        return light+1
+    if v<6 or v>57:
+        return 0 if style==3 else 1
     if edge<2:
         return 1
-    if edge<7:
-        if v in (9,10,52,53):
-            return 7 if edge==4 else 1
+    if edge<6:
+        if v in (8,9,52,53):
+            return 7 if edge==3 else 1
         return light+(2 if edge==2 else 0)
-    if edge<10:
+    if edge<9:
         return 0
-    if v in (5,6,56,57):
-        return 12+light
-    if v<12 or v>=49:
-        return 1 if (u+v//2)%7<4 else light
-    if v in (12,48):
-        return 1
-    if edge in (10,11,12) and 15<v<45:
-        return (19 if edge==11 else 16) if light>=3 else 14
-    if edge<15:
-        return 2
-    if v<16 or v>=45:
+    if v<10 or v>53:
         return light+1
-    if 18<=v<=22 and 17<=u<=46:
-        if style==1:
-            return (25 if v==20 else 23) if light>=3 else 22
-        return 1 if u%4 else light+1
-    if v>=39 and v<44:
-        return (16 if light>=3 else 12) if (u+v)%10<5 else 1
-    if u in (16,47) or v==24:
-        return 1
-    if style==2 and 27<=v<36 and 23<u<40:
-        return 13 if abs(u-32)<(v-27) else 2
+    if style==1 and 25<=v<=29 and 14<=u<=49:
+        return (25 if light>=3 else 22) if u%5<2 else 1
+    if style==2 and 20<=v<=43 and 19<=u<=44:
+        return 13 if u%6<2 else 2
+    if style==3:
+        if 28<=v<=46 and 29<=u<=34:
+            return 1 if u%4 else light+1
+        if u in (17,46):
+            return 1
+    if u%8<2:
+        return light+1 if light>=3 else 1
     return light+int(u<32)
+
+
+def gate(u,v):
+    # Violet bulkhead door: bright frame, hazard light and dark centre seam.
+    a = min(u,63-u)
+    if a<3 or v<3 or v>60:
+        return 53
+    if a<5 or v in (3,4,59,60):
+        return 54
+    if a<7 or v in (5,6,57,58):
+        return 52
+    if v in (12,13,50,51):
+        return 53 if u%8<6 else 0
+    if 24<v<42:
+        if (u-32)**2+(v-33)**2<12:
+            return 0
+        if 29<=u<=34 and 33<=v<=47:
+            return 54
+        return 52
+    if a==25 or a==26:
+        return 0
+    if u%6<2:
+        return 54 if light_band(v) else 52
+    return 31
+
+
+def light_band(v):
+    return 16<=v<=20 or 44<=v<=48
 
 
 def deck():

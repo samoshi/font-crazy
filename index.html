@@ -50,6 +50,7 @@ footer { border-top: 1px solid #2a3840; padding-top: 13px; font-size: .94em; col
          gap: 10px; flex-wrap:wrap }
 strong { color: #ffc557 }
 footer b { color: var(--ice) }
+.stop { color: #ff6436 }
 @media (max-width:800px) {
   header div { font-size: 8px }
   section { justify-content: start; gap: 15px }
@@ -58,7 +59,7 @@ footer b { color: var(--ice) }
 <main>
   <header>
     <h1>DEAD<span>CIRCUIT</span> <b>II</b></h1>
-    <div><label for="game">AFTERSHOCK</label>02 SECTORS / 10 HOSTILES</div>
+    <div><label for="game">AFTERSHOCK</label>04 SECTORS / 14 HOSTILES</div>
   </header>
   <div class="screen">
     <input id="game" aria-describedby="controls" type="text" autofocus autocomplete="off"
@@ -74,8 +75,8 @@ footer b { color: var(--ice) }
     <div class="key"><kbd>R</kbd>Restart</div>
   </section>
   <footer>
-    <span>Fire from one cell away. Clear both sectors.</span>
-    <span><strong>Gold / Ammo</strong> &nbsp; <b>Mint / HP</b> &nbsp; <span class="purple">Violet / Key &amp; gate</span></span>
+    <span>Fire from one cell away. Living hostiles refuse entry: kill them to pass. Clear all four sectors.</span>
+    <span><strong>Gold / Ammo</strong> &nbsp; <b>Mint / HP</b> &nbsp; <span class="purple">Violet / Key &amp; gate</span> &nbsp; <span class="stop">Red / Blocked by sentry</span></span>
   </footer>
 </main>
 <script>
